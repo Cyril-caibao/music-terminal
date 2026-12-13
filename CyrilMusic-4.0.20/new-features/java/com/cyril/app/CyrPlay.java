@@ -167,7 +167,7 @@ public final class CyrPlay {
                     r.seek(48);
                     if (r.read(e) == 8) {
                         String ext = new String(e, java.nio.charset.StandardCharsets.US_ASCII).trim();
-                        ext = ext.replace("\\u0000", "");
+                        ext = ext.replace("\u0000", "");
                         if (ext.matches("[A-Za-z0-9]{1,8}")) return "." + ext.toLowerCase(Locale.US);
                     }
                 }
