@@ -1,0 +1,84 @@
+--- a/apktool-project/smali_classes15/com/cyril/app/DawExport.smali
++++ b/apktool-project/smali_classes15/com/cyril/app/DawExport.smali
+@@ -3249,12 +3249,8 @@
+     iput-wide v3, v0, Lcom/cyril/app/DawExport$TrackSpec;->base:J
+ 
+     .line 314
+-    iget-wide v3, v0, Lcom/cyril/app/DawExport$TrackSpec;->start:J
+-
+-    sub-long v3, v1, v3
+-
+-    iput-wide v3, v0, Lcom/cyril/app/DawExport$TrackSpec;->frames:J
+-
++    # 4.0.19: 不再把每条轨延长到工程总长；保留 collect() 算出的真实结束点，
++    # 否则 CYL 元数据里所有轨道的 length 都会变成“到工程末尾”，读回时丢失起止时间。
+     .line 315
+     goto :goto_1
+ 
+--- a/apktool-project/smali_classes15/com/cyril/app/DawImport.smali
++++ b/apktool-project/smali_classes15/com/cyril/app/DawImport.smali
+@@ -874,8 +874,7 @@
+ 
+     move-result-wide v1
+ 
+-    const-wide/16 v1, 0x0
+-
++    # 4.0.19: 恢复 CYL 每轨真实起始帧，保存工程时才能写回原始 start。
+     iput-wide v1, v3, Lcom/cyril/app/DawImport$Stem;->startFrame:J
+ 
+     .line 137
+--- a/new-features/java/com/cyril/app/CyrDsp.java
++++ b/new-features/java/com/cyril/app/CyrDsp.java
+@@ -83,7 +83,7 @@
+                         }
+                     }
+                 }
+-                pcm[2 * i + c] = clip((float) out);
++                pcm[2 * i + c] = clip((float) (out * 32768.0));
+             }
+         }
+     }
+--- a/new-features/java/com/cyril/app/CyrPlay.java
++++ b/new-features/java/com/cyril/app/CyrPlay.java
+@@ -35,6 +35,8 @@
+         return t;
+     });
+     private static final ConcurrentHashMap<String, Future<?>> DECODE_JOBS = new ConcurrentHashMap<>();
++    /** 解码实现变化时必须换缓存键，否则会复用旧版本生成的静音 WAV。 */
++    private static final String CACHE_VERSION = "4.0.20";
+ 
+     private CyrPlay() {
+     }
+@@ -96,7 +98,7 @@
+         Context c = AppCtxProvider.app();
+         if (c == null || path == null) return null;
+         String suffix = suffixOf(path);
+-        String key = Integer.toHexString((path + ":" + mtime + ":" + size).hashCode());
++        String key = Integer.toHexString((CACHE_VERSION + ":" + path + ":" + mtime + ":" + size).hashCode());
+         File dir = new File(c.getFilesDir(), "cyr_cache");
+         if (!dir.exists()) dir.mkdirs();
+         return new File(dir, "c" + key + suffix);
+--- a/build.sh
++++ b/build.sh
+@@ -18,7 +18,7 @@
+ APKTOOL="$ROOT/tools/apktool.jar"
+ PROJ="$ROOT/apktool-project"
+ OUT="$ROOT/dist"
+-NAME="CyrilMusic-v3.63-ai-4.0.18"
++NAME="CyrilMusic-v3.63-ai-4.0.20"
+ UNSIGNED="$OUT/${NAME}-unsigned.apk"
+ ALIGNED="$OUT/${NAME}-aligned.apk"
+ SIGNED="$OUT/${NAME}.apk"
+--- a/apktool-project/apktool.yml
++++ b/apktool-project/apktool.yml
+@@ -12,8 +12,8 @@
+   forcedPackageId: 127
+   renameManifestPackage: null
+ versionInfo:
+-  versionCode: 95
+-  versionName: 3.63-ai-4.0.18
++  versionCode: 97
++  versionName: 3.63-ai-4.0.20
+ resourcesAreCompressed: false
+ sharedLibrary: false
+ sparseResources: false
