@@ -1,0 +1,41 @@
+version: 2.9.3
+apkFileName: CyrilMusic-CYR-CYL-v2.9.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 34
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 97
+  versionName: 3.63-ai-4.0.20
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  DebugProbesKt.bin: 8
+  okhttp3/internal/publicsuffix/publicsuffixes.gz: 0
+  okhttp3/internal/publicsuffix/NOTICE: 8
+doNotCompress:
+- resources.arsc
+- lib/arm64-v8a/libcylcodec.so
+- lib/arm64-v8a/libdatastore_shared_counter.so
+- lib/arm64-v8a/libonnxruntime.so
+- lib/arm64-v8a/libonnxruntime4j_jni.so
+- lib/armeabi-v7a/libcylcodec.so
+- lib/armeabi-v7a/libdatastore_shared_counter.so
+- lib/armeabi-v7a/libonnxruntime.so
+- lib/armeabi-v7a/libonnxruntime4j_jni.so
+- png
+- assets/encodec_dec.onnx
+- assets/encodec_enc.onnx
+- assets/dfn3/df_dec.onnx
+- assets/dfn3/enc.onnx
+- assets/dfn3/erb_dec.onnx
+- assets/lavasr/backbone_int8.onnx
+- assets/lavasr/head_int8.onnx
