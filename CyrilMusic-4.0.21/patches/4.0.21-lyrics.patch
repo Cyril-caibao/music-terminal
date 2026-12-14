@@ -1,0 +1,119 @@
+--- a/smali_classes8/com/multitrack/app/player/ui/NowPlayingScreenKt$LyricsPanel$4$invoke$$inlined$itemsIndexed$default$3.smali
++++ b/smali_classes8/com/multitrack/app/player/ui/NowPlayingScreenKt$LyricsPanel$4$invoke$$inlined$itemsIndexed$default$3.smali
+@@ -614,7 +614,7 @@
+ 
+     sget-object v1, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v1}, Lcom/multitrack/app/player/ui/PColors;->getTextDim()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->dim()J
+ 
+     move-result-wide v1
+ 
+@@ -627,7 +627,7 @@
+ 
+     sget-object v1, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v1}, Lcom/multitrack/app/player/ui/PColors;->getAccent()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->accent()J
+ 
+     move-result-wide v1
+ 
+@@ -638,7 +638,7 @@
+     :cond_d
+     sget-object v1, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v1}, Lcom/multitrack/app/player/ui/PColors;->getTextWeak()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->weak()J
+ 
+     move-result-wide v1
+ 
+@@ -651,14 +651,14 @@
+ 
+     const/16 v1, 0x10
+ 
+-    invoke-static {v1}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
++    invoke-static {v1}, Lcom/cyril/app/CyrLyricsStyle;->sp(I)J
+ 
+     move-result-wide v1
+ 
+     goto :goto_9
+ 
+     :cond_e
+-    invoke-static/range {v21 .. v21}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
++    invoke-static/range {v21 .. v21}, Lcom/cyril/app/CyrLyricsStyle;->sp(I)J
+ 
+     move-result-wide v1
+ 
+@@ -800,7 +800,7 @@
+ 
+     sget-object v6, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v6}, Lcom/multitrack/app/player/ui/PColors;->getTextWeak()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->weak()J
+ 
+     move-result-wide v6
+ 
+@@ -813,7 +813,7 @@
+ 
+     sget-object v6, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v6}, Lcom/multitrack/app/player/ui/PColors;->getAccent()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->accent()J
+ 
+     move-result-wide v33
+ 
+@@ -840,7 +840,7 @@
+     :cond_11
+     sget-object v6, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v6}, Lcom/multitrack/app/player/ui/PColors;->getTextWeak()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->weak()J
+ 
+     move-result-wide v33
+ 
+@@ -869,7 +869,7 @@
+ 
+     const-wide/high16 v6, 0x402b000000000000L    # 13.5
+ 
+-    invoke-static {v6, v7}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(D)J
++    invoke-static {v6, v7}, Lcom/cyril/app/CyrLyricsStyle;->spD(D)J
+ 
+     move-result-wide v6
+ 
+@@ -878,7 +878,7 @@
+     :cond_12
+     const/16 v6, 0xc
+ 
+-    invoke-static {v6}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
++    invoke-static {v6}, Lcom/cyril/app/CyrLyricsStyle;->sp(I)J
+ 
+     move-result-wide v6
+ 
+--- a/smali_classes8/com/multitrack/app/player/ui/NowPlayingScreenKt.smali
++++ b/smali_classes8/com/multitrack/app/player/ui/NowPlayingScreenKt.smali
+@@ -789,13 +789,13 @@
+ 
+     sget-object v0, Lcom/multitrack/app/player/ui/PColors;->INSTANCE:Lcom/multitrack/app/player/ui/PColors;
+ 
+-    invoke-virtual {v0}, Lcom/multitrack/app/player/ui/PColors;->getTextWeak()J
++    invoke-static {}, Lcom/cyril/app/CyrLyricsStyle;->weak()J
+ 
+     move-result-wide v18
+ 
+     const/16 v0, 0xc
+ 
+-    invoke-static {v0}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
++    invoke-static {v0}, Lcom/cyril/app/CyrLyricsStyle;->sp(I)J
+ 
+     move-result-wide v20
+ 
+--- a/smali_classes8/com/multitrack/app/player/ui/CommonKt.smali
++++ b/smali_classes8/com/multitrack/app/player/ui/CommonKt.smali
+@@ -1123,6 +1123,7 @@
+     :cond_2
+     invoke-interface {p2}, Landroidx/compose/runtime/Composer;->endReplaceableGroup()V
+ 
++    sput-object v4, Lcom/cyril/app/CyrLyricsStyle;->art:Ljava/io/File;
+ 
+     return-object v4
+ .end method
